@@ -1,0 +1,195 @@
+{
+  "_howToEdit": "Edit this file to change the site. Anything with \"sample\": true is EXAMPLE content and shows a 'Sample' tag on the site until you replace it with your real details and delete the \"sample\": true line. Set \"show\": false on any section to hide it.",
+
+  "siteUrl": "https://markadelmounirgad.github.io/",
+
+  "person": {
+    "name": "Mark A. Mounir",
+    "title": "Program Director",
+    "organization": "Coptic Hope Center",
+    "location": "Nairobi, Kenya",
+    "tagline": "Improving healthcare through leadership",
+    "photo": "assets/images/profile.jpeg",
+    "intro": "I lead healthcare programs from plan to patient: building partnerships, coordinating donors, and running the operations that keep services reliable."
+  },
+
+  "contact": {
+    "email": "mmounir@coptichospitals.org",
+    "phone": "+254768027841",
+    "whatsapp": "254768027841",
+    "linkedin": "https://www.linkedin.com/in/mark-adel-mounir-03152411b/",
+    "website": "",
+    "vcard": "Mark_Adel.vcf",
+    "showEmail": true,
+    "showPhone": false,
+    "showWhatsApp": false,
+    "showLinkedIn": true
+  },
+
+  "impact": {
+    "show": true,
+    "heading": "At a glance",
+    "items": [
+      { "value": 10, "suffix": "+", "label": "years in healthcare programs", "sample": true },
+      { "value": 25000, "suffix": "+", "label": "patients reached each year", "sample": true },
+      { "value": 12, "suffix": "", "label": "partner and donor relationships managed", "sample": true },
+      { "value": 6, "suffix": "", "label": "sites coordinated", "sample": true }
+    ]
+  },
+
+  "capabilities": {
+    "show": true,
+    "heading": "What I bring",
+    "items": [
+      {
+        "name": "Healthcare leadership",
+        "summary": "Setting direction for clinical and community programs and keeping teams focused on patient outcomes.",
+        "inPractice": [
+          "Lead program teams across clinical, community and support functions",
+          "Turn organisational strategy into yearly plans and targets",
+          "Report progress to boards, partners and leadership"
+        ],
+        "sample": true
+      },
+      {
+        "name": "Program management",
+        "summary": "Running programs end to end: planning, budgets, work plans, monitoring and reporting.",
+        "inPractice": [
+          "Build work plans, budgets and timelines",
+          "Track indicators and act on what the data shows",
+          "Prepare donor and compliance reports on schedule"
+        ],
+        "sample": true
+      },
+      {
+        "name": "HIV programs",
+        "summary": "Care and treatment programs that keep people on treatment and services close to the community.",
+        "inPractice": [
+          "Coordinate testing, treatment and retention services",
+          "Strengthen links between facilities and communities",
+          "Align services with national guidelines"
+        ],
+        "sample": true
+      },
+      {
+        "name": "Strategic partnerships",
+        "summary": "Building relationships with donors, government and partners that last beyond a single grant.",
+        "inPractice": [
+          "Coordinate donors and implementing partners",
+          "Represent the organisation in stakeholder forums",
+          "Develop proposals and partnership agreements"
+        ],
+        "sample": true
+      },
+      {
+        "name": "Operations",
+        "summary": "The systems behind the service: people, supplies, processes and quality.",
+        "inPractice": [
+          "Improve processes so services run reliably",
+          "Oversee staffing, procurement and logistics",
+          "Put quality and accountability systems in place"
+        ],
+        "sample": true
+      }
+    ]
+  },
+
+  "journey": {
+    "show": true,
+    "heading": "Where I've worked",
+    "items": [
+      {
+        "period": "Present",
+        "role": "Program Director",
+        "organization": "Coptic Hope Center",
+        "place": "Nairobi, Kenya",
+        "details": [
+          "Lead program delivery, partnerships and donor coordination.",
+          "Oversee operations and reporting across the program."
+        ],
+        "sample": false
+      },
+      {
+        "period": "20XX – 20XX",
+        "role": "Previous role title",
+        "organization": "Organisation name",
+        "place": "City, Country",
+        "details": [
+          "One line on what you were responsible for.",
+          "One line on a result you are proud of."
+        ],
+        "sample": true
+      },
+      {
+        "period": "20XX – 20XX",
+        "role": "Earlier role title",
+        "organization": "Organisation name",
+        "place": "City, Country",
+        "details": [
+          "One line on what you were responsible for."
+        ],
+        "sample": true
+      }
+    ]
+  },
+
+  "work": {
+    "show": true,
+    "heading": "Work in practice",
+    "intro": "Short stories of real work: the problem, what I did, and what changed. Tap Present to go full screen.",
+    "items": [
+      {
+        "title": "Bringing patients back into care",
+        "context": "Too many patients were missing appointments and dropping out of treatment.",
+        "actions": [
+          "Mapped where and why patients were lost",
+          "Set up phone follow-up and community tracing",
+          "Reviewed the numbers with the team every month"
+        ],
+        "result": "Retention improved and missed appointments fell.",
+        "metric": "+15%",
+        "metricLabel": "retention in care",
+        "image": "",
+        "sample": true
+      },
+      {
+        "title": "Turning a donor grant into a lasting partnership",
+        "context": "A one-year grant was ending, with services at risk.",
+        "actions": [
+          "Shared clear results reporting with the donor",
+          "Co-designed a phased follow-on proposal",
+          "Brought government counterparts into planning"
+        ],
+        "result": "Funding was renewed for a multi-year phase.",
+        "metric": "3 yrs",
+        "metricLabel": "funding renewed",
+        "image": "",
+        "sample": true
+      },
+      {
+        "title": "Making operations run on time",
+        "context": "Stock-outs and slow approvals were delaying services.",
+        "actions": [
+          "Simplified the procurement approval steps",
+          "Introduced a monthly stock dashboard",
+          "Trained staff on the new process"
+        ],
+        "result": "Stock-outs dropped and approvals got faster.",
+        "metric": "−40%",
+        "metricLabel": "approval time",
+        "image": "",
+        "sample": true
+      }
+    ]
+  },
+
+  "cv": {
+    "show": true,
+    "file": "assets/files/Mark_Adel_CV.pdf",
+    "note": "The full CV, with education and references."
+  },
+
+  "analytics": {
+    "measurementId": "G-Y64QEYK6LR"
+  }
+}

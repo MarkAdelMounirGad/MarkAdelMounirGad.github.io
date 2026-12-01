@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Business cards A4 sheet · Mark A. Mounir</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  /* A4, 10 cards per side. Print double-sided, flip on long edge, at 100% scale. */
+  @page { size: A4; margin: 0; }
+  .sheet { width: 210mm; height: 297mm; position: relative; break-after: page; background: #fff; }
+  .grid { position: absolute; left: 20mm; top: 11mm; display: grid; grid-template-columns: repeat(2, 85mm); grid-template-rows: repeat(5, 55mm); }
+  .crop { position: absolute; background: #9AA; }
+  .crop.v { width: .15mm; height: 5mm; } .crop.h { height: .15mm; width: 5mm; }
+</style>
+</head>
+<body>
+  <div class="sheet" id="front"><div class="grid"></div></div>
+  <div class="sheet" id="back"><div class="grid"></div></div>
+  <script src="card-faces.js"></script>
+  <script>
+    for (const [id, html] of [["front", CARD.front], ["back", CARD.back]]) {
+      const sheet = document.getElementById(id);
+      sheet.querySelector(".grid").innerHTML = html.repeat(10);
+      // crop marks outside the grid
+      const xs = [20, 105, 190], ys = [11, 66, 121, 176, 231, 286];
+      xs.forEach(x => { [ [4, 0], [287, 0] ].forEach(([y]) => { const m = document.createElement("i"); m.className = "crop v"; m.style.left = x + "mm"; m.style.top = (y === 4 ? 4.5 : 287.5) + "mm"; sheet.append(m); }); });
+      ys.forEach(y => { [12.5, 192.5].forEach(x => { const m = document.createElement("i"); m.className = "crop h"; m.style.left = x + "mm"; m.style.top = y + "mm"; sheet.append(m); }); });
+    }
+  </script>
+</body>
+</html>

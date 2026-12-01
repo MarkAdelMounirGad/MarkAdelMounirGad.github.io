@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Business card · Mark A. Mounir</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  @page { size: 85mm 55mm; margin: 0; }
+  body { background: #E6ECEB; }
+  .page { break-after: page; }
+  @media screen { body { padding: 10mm; display: grid; gap: 8mm; justify-content: center; } .card { box-shadow: 0 2mm 6mm rgba(14,42,47,.2); } }
+</style>
+</head>
+<body>
+  <!-- One card per page (front, then back). For a print shop, or print → Save as PDF. -->
+  <div class="page" id="f"></div>
+  <div class="page" id="b"></div>
+  <script src="card-faces.js"></script>
+  <script>f.innerHTML = CARD.front; b.innerHTML = CARD.back;</script>
+</body>
+</html>
