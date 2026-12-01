@@ -1,114 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y64QEYK6LR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y64QEYK6LR', {
+      anonymize_ip: true
+    });
+  </script>
   <meta charset="UTF-8">
-  <script>document.documentElement.classList.add("js");</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Mark A. Mounir · Program Director</title>
-  <meta name="description" content="Mark A. Mounir, Program Director at Coptic Hope Center, Nairobi. Healthcare leadership, HIV programs, partnerships and operations.">
-  <meta name="theme-color" content="#0E2A2F">
-  <meta property="og:title" content="Mark A. Mounir · Program Director">
-  <meta property="og:description" content="Healthcare leadership, HIV programs, partnerships and operations. Save my contact or see my work.">
-  <meta property="og:image" content="https://markadelmounirgad.github.io/assets/images/profile.jpeg">
-  <meta property="og:type" content="profile">
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Digital contact card and professional profile"
+  >
+
+  <title>Mark Adel</title>
+
+  <link rel="stylesheet" href="style.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:opsz,wght@6..72,400..500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=100">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
 </head>
+
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <main id="main">
+  <div class="page-background">
+    <div class="background-orb background-orb-one"></div>
+    <div class="background-orb background-orb-two"></div>
+  </div>
 
-    <!-- Contact card: the first screen someone sees after scanning the QR -->
-    <header class="hero" id="top">
-      <div class="hero-inner">
-        <div class="portrait">
-          <img id="photo" alt="" width="320" height="320">
-          <span id="initials" class="initials" aria-hidden="true"></span>
+  <main class="page-container">
+
+    <section id="contactCard" class="contact-card">
+
+      <header class="profile-header">
+
+        <div class="photo-frame">
+          <img
+            id="profilePhoto"
+            class="profile-photo"
+            src=""
+            alt="Profile photo"
+          >
+
+          <div id="photoFallback" class="photo-fallback">
+            MA
+          </div>
         </div>
 
-        <div class="identity">
-          <h1 id="name">Mark A. Mounir</h1>
-          <p class="role"><span id="title"></span><span id="orgSep"> at </span><span id="org"></span></p>
-          <p class="place" id="location"></p>
-        </div>
+        <h1 id="profileName" class="profile-name">
+          Loading...
+        </h1>
 
-        <svg class="pulse" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
-          <path id="pulsePath" d="M0 30 H210 L222 30 L230 14 L240 46 L252 4 L264 56 L274 30 L286 30 L294 22 L302 30 H600"/>
-        </svg>
+        <p id="profileTitle" class="profile-title"></p>
 
-        <p class="intro" id="intro"></p>
+        <p
+          id="profileOrganization"
+          class="profile-organization"
+        ></p>
 
-        <div class="actions" id="actions">
-          <a class="btn btn-primary" id="saveContact" href="Mark_Adel.vcf" download>Save contact</a>
-        </div>
+        <p
+          id="profileLocation"
+          class="profile-location"
+        ></p>
+
+      </header>
+
+      <a
+        id="saveContactButton"
+        class="save-contact-button"
+        href="#"
+        download
+      >
+        <span class="save-contact-icon">＋</span>
+
+        <span>
+          <strong>Save Contact</strong>
+          <small>Add directly to your phone</small>
+        </span>
+      </a>
+
+      <div id="actionGrid" class="action-grid">
+
+        <a
+          id="callButton"
+          class="action-button"
+          href="#"
+        >
+          <span class="action-icon">☎</span>
+          <span class="action-label">Call</span>
+        </a>
+
+        <a
+          id="whatsappButton"
+          class="action-button"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="action-icon">◉</span>
+          <span class="action-label">WhatsApp</span>
+        </a>
+
+        <a
+          id="emailButton"
+          class="action-button"
+          href="#"
+        >
+          <span class="action-icon">✉</span>
+          <span class="action-label">Email</span>
+        </a>
+
+        <a
+          id="linkedinButton"
+          class="action-button"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="action-icon linkedin-icon">in</span>
+          <span class="action-label">LinkedIn</span>
+        </a>
+
+        <a
+          id="websiteButton"
+          class="action-button action-button-wide"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="action-icon">◎</span>
+          <span class="action-label">Website</span>
+        </a>
+
       </div>
-    </header>
 
-    <section class="block impact" id="impact" hidden>
-      <h2 class="block-title" id="impactHeading"></h2>
-      <dl class="stats" id="stats"></dl>
+      <p
+        id="profileTagline"
+        class="profile-tagline"
+      ></p>
+
     </section>
 
-    <section class="block caps" id="caps" hidden>
-      <h2 class="block-title" id="capsHeading"></h2>
-      <div class="caps-layout">
-        <div class="caps-tabs" role="tablist" aria-label="Capabilities" id="capsTabs"></div>
-        <div class="caps-panel" role="tabpanel" id="capsPanel" tabindex="0"></div>
-      </div>
+    <section
+      id="executiveSection"
+      class="executive-section"
+    >
+
+      <article
+        id="aboutSection"
+        class="profile-panel"
+      >
+        <span class="section-label">Profile</span>
+
+        <h2>About Me</h2>
+
+        <p id="aboutText"></p>
+      </article>
+
+      <article
+        id="expertiseSection"
+        class="profile-panel"
+      >
+        <span class="section-label">Capabilities</span>
+
+        <h2>Areas of Expertise</h2>
+
+        <div
+          id="expertiseList"
+          class="expertise-list"
+        ></div>
+      </article>
+
+      <article
+        id="cvSection"
+        class="profile-panel"
+      >
+        <span class="section-label">Professional Background</span>
+
+        <h2>Curriculum Vitae</h2>
+
+        <p>
+          View or download my professional CV.
+        </p>
+
+        <a
+          id="cvButton"
+          class="secondary-button"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          View CV
+        </a>
+      </article>
+
     </section>
 
-    <section class="block journey" id="journey" hidden>
-      <h2 class="block-title" id="journeyHeading"></h2>
-      <ol class="timeline" id="timeline"></ol>
-    </section>
-
-    <section class="block work" id="work" hidden>
-      <div class="work-head">
-        <h2 class="block-title" id="workHeading"></h2>
-        <p class="work-intro" id="workIntro"></p>
-      </div>
-      <div class="deck" id="deck" aria-roledescription="carousel">
-        <div class="deck-stage" id="deckStage"></div>
-        <div class="deck-controls">
-          <button class="icon-btn" id="prevSlide" aria-label="Previous story">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          </button>
-          <p class="deck-count" id="deckCount" aria-live="polite"></p>
-          <button class="icon-btn" id="nextSlide" aria-label="Next story">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
-          <button class="btn btn-ghost" id="presentBtn">Present</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="block cv" id="cv" hidden>
-      <h2 class="block-title">Curriculum vitae</h2>
-      <p id="cvNote"></p>
-      <a class="btn btn-primary" id="cvLink" href="#" target="_blank" rel="noopener">Open CV (PDF)</a>
-    </section>
-
-    <footer class="closing" id="contact">
-      <div class="closing-text">
-        <h2>Let's talk</h2>
-        <p>Save my details to your phone, or reach me directly.</p>
-        <div class="actions" id="actionsFooter"></div>
-      </div>
-      <figure class="share">
-        <img src="assets/images/qr-profile.svg" alt="QR code linking to this profile" width="148" height="148">
-        <figcaption>Scan to open this profile</figcaption>
-        <button class="btn btn-ghost" id="shareBtn">Share profile</button>
-      </figure>
-    </footer>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=30"></script>
 
-  <script src="script.js?v=100"></script>
 </body>
 </html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y64QEYK6LR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y64QEYK6LR', {
+      anonymize_ip: true
+    });
+  </script>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Mark A. Mounir: health programme leader. Contact details and interactive examples of my work in healthcare, multi-country programmes, training, innovation and writing."
+  >
+
+  <title>Mark A. Mounir · My work</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="work.css?v=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+</head>
+
+<body>
+
+  <div class="page-background">
+    <div class="background-orb background-orb-one"></div>
+    <div class="background-orb background-orb-two"></div>
+  </div>
+
+  <main class="page-container">
+
+    <section id="contactCard" class="contact-card">
+
+      <header class="profile-header">
+
+        <div class="photo-frame">
+          <img
+            id="profilePhoto"
+            class="profile-photo"
+            src=""
+            alt="Profile photo"
+          >
+
+          <div id="photoFallback" class="photo-fallback">
+            MA
+          </div>
+        </div>
+
+        <h1 id="profileName" class="profile-name">
+          Loading...
+        </h1>
+
+        <p id="profileTitle" class="profile-title"></p>
+
+        <p
+          id="profileOrganization"
+          class="profile-organization"
+        ></p>
+
+        <p
+          id="profileLocation"
+          class="profile-location"
+        ></p>
+
+      </header>
+
+      <a
+        id="saveContactButton"
+        class="save-contact-button"
+        href="#"
+        download
+      >
+        <span class="save-contact-icon">＋</span>
+
+        <span>
+          <strong>Save Contact</strong>
+          <small>Add directly to your phone</small>
+        </span>
+      </a>
+
+      <div id="actionGrid" class="action-grid">
+
+        <a
+          id="callButton"
+          class="action-button"
+          href="#"
+        >
+          <span class="action-icon">☎</span>
+          <span class="action-label">Call</span>
+        </a>
+
+        <a
+          id="whatsappButton"
+          class="action-button"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="action-icon">◉</span>
+          <span class="action-label">WhatsApp</span>
+        </a>
+
+        <a
+          id="emailButton"
+          class="action-button"
+          href="#"
+        >
+          <span class="action-icon">✉</span>
+          <span class="action-label">Email</span>
+        </a>
+
+        <a
+          id="linkedinButton"
+          class="action-button"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="action-icon linkedin-icon">in</span>
+          <span class="action-label">LinkedIn</span>
+        </a>
+
+        <a
+          id="websiteButton"
+          class="action-button action-button-wide"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="action-icon">◎</span>
+          <span class="action-label">Website</span>
+        </a>
+
+      </div>
+
+      <p
+        id="profileTagline"
+        class="profile-tagline"
+      ></p>
+
+    </section>
+
+    <section
+      id="executiveSection"
+      class="executive-section"
+    >
+
+      <article
+        id="aboutSection"
+        class="profile-panel"
+      >
+        <span class="section-label">Profile</span>
+
+        <h2>About Me</h2>
+
+        <p id="aboutText"></p>
+      </article>
+
+      <article
+        id="expertiseSection"
+        class="profile-panel"
+      >
+        <span class="section-label">Capabilities</span>
+
+        <h2>Areas of Expertise</h2>
+
+        <div
+          id="expertiseList"
+          class="expertise-list"
+        ></div>
+      </article>
+
+      <article
+        id="cvSection"
+        class="profile-panel"
+      >
+        <span class="section-label">Professional Background</span>
+
+        <h2>Curriculum Vitae</h2>
+
+        <p>
+          View or download my professional CV.
+        </p>
+
+        <a
+          id="cvButton"
+          class="secondary-button"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          View CV
+        </a>
+      </article>
+
+    </section>
+
+
+  <section class="work" id="work" aria-labelledby="workTitle">
+    <header class="work-head">
+      <span class="section-label">Portfolio</span>
+      <h2 id="workTitle">My work</h2>
+      <p class="work-lede">Pick an area. Each one opens with the results, then lets you try the work yourself. Tap <em>More detail</em> for the full story.</p>
+    </header>
+
+    <nav class="work-tabs" role="tablist" aria-label="Areas of work" id="workTabs"></nav>
+    <div id="workPanels"></div>
+
+    <footer class="work-foot">
+      <p>Interactive screens use sample data. The real systems hold confidential programme data.</p>
+      <a class="secondary-button" href="#contactCard">Back to contact details</a>
+    </footer>
+  </section>
+  </main>
+
+  <script src="script.js?v=30"></script>
+  <script src="work.js?v=1"></script>
+
+</body>
+</html>
