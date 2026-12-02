@@ -75,8 +75,8 @@ window.WORK_DATA = {
     {
       id: "trains",
       tab: "Trains for real",
-      lead: "Repetitive trainings for staff usually lose their effect with time.",
-      claim: "I build interactive training platforms that teach, test and track people, so training changes how they work.",
+      claim: "Repetitive trainings for staff usually lose their effect with time.",
+      sub: "I build interactive training platforms that teach, test and track people, so training changes how they work.",
       meta: "",
       stats: [
         { value: 420, suffix: "+", label: "people trained through the platforms", illustrative: false },

@@ -188,6 +188,7 @@
     const panel = h("section", { class: "work-panel", role: "tabpanel", id: "panel-" + pl.id, "aria-labelledby": "tab-" + pl.id, hidden: true },
       pl.lead ? h("p", { class: "claim-lead" }, rich(pl.lead)) : null,
       h("h3", {}, rich(pl.claim)),
+      pl.sub ? h("p", { class: "claim-sub" }, rich(pl.sub)) : null,
       pl.meta ? h("p", { class: "work-meta" }, rich(pl.meta)) : null,
       stats,
       pl.highlight ? h("aside", { class: "highlight" + (pl.highlight.boxed === false ? " plain" : "") },
