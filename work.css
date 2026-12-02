@@ -361,3 +361,22 @@
 
 .cascade-view { min-height: 170px; }
 .trend-chart, .funding-chart, .sites-chart, .eval-chart { max-width: 640px; }
+
+/* Edits round 1 */
+.claim-lead { color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
+.highlight { margin-top: 16px; padding: 18px 20px; border: 1px solid var(--gold); border-radius: 18px; background: linear-gradient(135deg, rgba(215,180,90,.16), rgba(215,180,90,.04)); display: grid; gap: 6px; }
+.highlight-label { font-size: 11px; font-weight: 700; color: var(--gold); }
+.highlight strong { font-family: "Cormorant Garamond", serif; font-size: 24px; line-height: 1.15; color: var(--gold-light); }
+.highlight p { font-size: 14px; line-height: 1.65; color: var(--text); }
+.skills { display: grid; gap: 16px; }
+.skill-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.skill-head strong { font-size: 14px; }
+.skill-gain { font-size: 13px; font-weight: 700; color: var(--gold-light); white-space: nowrap; }
+.skill-about { margin-top: 3px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.skill-bar { position: relative; height: 12px; margin-top: 8px; border-radius: 999px; background: rgba(255,255,255,.08); }
+.skill-post { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: linear-gradient(90deg, #ac7f29, var(--gold-light)); transition: width 1s cubic-bezier(.3,.7,.2,1); }
+.skill-pre { position: absolute; top: -3px; width: 3px; height: 18px; margin-left: -1px; border-radius: 2px; background: #f7f5ef; }
+.sessions-note { margin-top: 10px; padding: 12px 14px; border-left: 2px solid var(--gold); border-radius: 0 12px 12px 0; background: var(--panel-soft); font-size: 14px; line-height: 1.6; }
+.your-score { margin-top: 12px; color: var(--gold-light); font-weight: 600; font-size: 14px; }
+.train-nav { justify-content: flex-end; }
+@media (prefers-reduced-motion: reduce) { .skill-post { transition: none; } }

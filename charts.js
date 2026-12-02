@@ -38,7 +38,7 @@ window.Charts = (function () {
       s("line", { x1: L, x2: W - R, y1: y(g), y2: y(g), class: "grid" }, svg);
       if ((g - min) % 20 === 0) s("text", { x: L - 8, y: y(g) + 4, class: "axis", "text-anchor": "end" }, svg).textContent = g;
     }
-    series.forEach((p, i) => { if (series.length <= 6 || i % 2 === 0 || i === series.length - 1) s("text", { x: x(i), y: H - 8, class: "axis", "text-anchor": i === 0 ? "start" : i === series.length - 1 ? "end" : "middle" }, svg).textContent = p.q; });
+    series.forEach((p, i) => { if (series.length <= 6 || i === series.length - 1 || (i % 2 === 0 && i < series.length - 2)) s("text", { x: x(i), y: H - 8, class: "axis", "text-anchor": i === 0 ? "start" : i === series.length - 1 ? "end" : "middle" }, svg).textContent = p.q; });
 
     if (opts.interventionAt != null) {
       const xi = x(opts.interventionAt);

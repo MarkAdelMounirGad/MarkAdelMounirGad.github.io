@@ -103,7 +103,7 @@
     };
     toggle.addEventListener("click", () => { after = !after; drawSites(); track("work_sites_toggle", { after }); });
     drawSites();
-    wrap.append(frame(d.sitesIndicator + ": the weakest sites, before and after", sitesEl, toggle));
+    wrap.append(frame(d.sitesIndicator, sitesEl, toggle));
 
     wrap.append(frame("Reporting time saved by the digital system I built", timeSaved(d.timeSaved)));
     return wrap;
@@ -172,10 +172,8 @@
     const rail = h("ol", { class: "train-steps", "aria-label": "Training platform steps" });
     const stage = h("div", { class: "train-stage", "aria-live": "polite" });
     const next = h("button", { class: "btn-gold step-next", type: "button" });
-    const back = h("button", { class: "chip-btn step-back", type: "button" }, "Back");
     steps.forEach((s, i) => rail.append(h("li", {}, h("button", { type: "button", onclick: () => go(i) }, h("span", {}, String(i + 1)), s))));
     next.addEventListener("click", () => go(cur + 1));
-    back.addEventListener("click", () => go(cur - 1));
 
     const views = [
       () => h("div", { class: "lesson" },
@@ -221,24 +219,20 @@
 
     function evaluate() {
       const c = t.cohort, wrap = h("div", { class: "evaluate" });
-      const skillsEl = h("div", { class: "eval-chart" }), progEl = h("div", { class: "eval-chart" });
-      const people = c.people.slice();
-      if (visitorScore != null) people.push({ name: "You", pre: null, post: visitorScore, you: true });
-      const table = h("table", { class: "cohort-table" },
-        h("thead", {}, h("tr", {}, ["Trainee", "Pre", "Post", "Status"].map(x => h("th", {}, x)))),
-        h("tbody", {}, people.map(p => {
-          const coach = p.post < c.coachingBelow;
-          return h("tr", { class: p.you ? "you" : null },
-            h("td", {}, p.name), h("td", {}, p.pre == null ? "–" : p.pre + "%"), h("td", {}, p.post + "%"),
-            h("td", {}, h("span", { class: coach ? "coach-flag" : "ok-flag" }, coach ? "Needs coaching" : "On track")));
-        })));
-      C.dumbbell(skillsEl, c.skills.map(s => ({ name: s.name, before: s.pre, after: s.post })), { showAfter: true, unit: "%", min: 30, max: 100, label: "Skill scores pre and post", beforeLabel: "pre-test", afterLabel: "post-test" });
+      const skills = h("div", { class: "skills" }, c.skills.map(sk => h("div", { class: "skill" },
+        h("div", { class: "skill-head" }, h("strong", {}, sk.name), h("span", { class: "skill-gain" }, `${sk.pre}% → ${sk.post}%`)),
+        h("p", { class: "skill-about" }, sk.about),
+        h("div", { class: "skill-bar", role: "img", "aria-label": `${sk.name}: pre-test ${sk.pre}%, post-test ${sk.post}%` },
+          h("span", { class: "skill-post", style: `width:${reduceMotion ? sk.post : sk.pre}%`, "data-post": sk.post }),
+          h("span", { class: "skill-pre", style: `left:${sk.pre}%` })))));
+      const progEl = h("div", { class: "eval-chart" });
       C.line(progEl, c.sessions.map(s => ({ q: s.label, v: s.avg })), { unit: "%", min: 40, max: 100, label: "Group average by session" });
       wrap.append(
-        h("p", { class: "eval-sub" }, "Skill scores: pre-test (hollow) to post-test (gold)"), skillsEl,
-        h("p", { class: "eval-sub" }, "Group average: pre-test, two modules, post-test, and a check 3 months later"), progEl,
-        h("p", { class: "eval-sub" }, "Trainee progress and follow-up"), h("div", { class: "app-scroll" }, table),
-        ...(visitorScore == null ? [h("p", { class: "eval-hint" }, "Take the test in step 3 to see yourself in this table.")] : []));
+        h("p", { class: "eval-sub" }, "Skill scores: pre-test (marker) to post-test (gold bar)"), skills,
+        h("p", { class: "eval-sub" }, "Group average across the programme, including a check 3 months later"), progEl,
+        c.sessionsNote ? h("p", { class: "sessions-note" }, c.sessionsNote) : null,
+        visitorScore != null ? h("p", { class: "your-score" }, `Your test score: ${visitorScore}%`) : null);
+      if (!reduceMotion) requestAnimationFrame(() => requestAnimationFrame(() => skills.querySelectorAll(".skill-post").forEach(b => { b.style.width = b.dataset.post + "%"; })));
       return wrap;
     }
 
@@ -249,12 +243,11 @@
       stage.replaceChildren(views[i]());
       next.hidden = i === steps.length - 1;
       next.textContent = "Next: " + (steps[i + 1] || "");
-      back.hidden = i === 0;
       track("work_train_step", { step: steps[i] });
     }
     go(0);
     return frame("Try one of my training platforms: learn, practise, test, then see the supervisor's view",
-      rail, stage, h("div", { class: "train-nav" }, back, next));
+      rail, stage, h("div", { class: "train-nav" }, next));
   }
 
   /* ================= Tabs ================= */
@@ -266,7 +259,14 @@
     tabsEl.append(h("button", { class: "work-tab", type: "button", role: "tab", id: "tab-" + pl.id, "aria-controls": "panel-" + pl.id, onclick: () => select(i, true) }, pl.tab));
     const stats = statsBlock(pl.stats);
     const panel = h("section", { class: "work-panel", role: "tabpanel", id: "panel-" + pl.id, "aria-labelledby": "tab-" + pl.id, hidden: true },
-      h("h3", {}, pl.claim), h("p", { class: "work-meta" }, pl.meta), stats);
+      pl.lead ? h("p", { class: "claim-lead" }, pl.lead) : null,
+      h("h3", {}, pl.claim),
+      pl.meta ? h("p", { class: "work-meta" }, pl.meta) : null,
+      stats,
+      pl.highlight ? h("aside", { class: "highlight" },
+        h("span", { class: "highlight-label" }, pl.highlight.label),
+        h("strong", {}, pl.highlight.title),
+        h("p", {}, pl.highlight.text)) : null);
     panel._pl = pl; panel._stats = stats;
     panelsEl.append(panel);
     return panel;
