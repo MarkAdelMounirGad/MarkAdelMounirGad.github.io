@@ -6,11 +6,41 @@
 window.WORK_DATA = {
   why: "I run large health programmes that deliver results, win funding and build people.",
 
+  /* Small labels, titles and buttons. Use **bold** and ==red== for emphasis anywhere. */
+  ui: {
+    sectionLabel: "Portfolio",
+    sectionTitle: "What I do",
+    illustrativeNote: "Figures shown are illustrative.",
+    moreDetail: "More detail",
+    backToContact: "Back to contact details",
+    cascadeTitle: "Walk the HIV cascade: tap each step",
+    cascadeDid: "What I did:",
+    trendTitle: "See indicators move after my interventions",
+    trendHint: "Tap a point to see its value.",
+    trendBefore: "before",
+    trendAfter: "after",
+    sitesShowAfter: "Show after my changes",
+    sitesShowBefore: "Show before",
+    timeTitle: "Reporting time saved by the digital system I built",
+    timeSites: "Sites visited",
+    timeDepts: "Departments reporting",
+    timeHours: "Hours to write up each visit",
+    timeManual: "On paper",
+    timeAuto: "With my system",
+    timeAutoValue: "< 1 minute",
+    timeNote: "About {days} working days handed back to the teams for each full round of visits.",
+    fundingTitle: "Funding behind the proposals I wrote or led ({unit})",
+    fundingHint: "Tap a year to see what was written and what it won.",
+    trainTitle: "Results from one of my training platforms: the supervisor's view",
+    skillsTitle: "Skill scores: pre-test (marker) to post-test (gold bar)",
+    sessionsTitle: "Group average across the programme, including a check 3 months later"
+  },
+
   pillars: [
     {
       id: "delivers",
       tab: "KPIs",
-      claim: "I identify health programme bottlenecks and fix them to achieve the target KPIs.",
+      claim: "I identify health ==programme bottlenecks== and fix them to achieve the target KPIs.",
       highlight: { label: "Major achievement", title: "Co-Investigator, CASCADE cervical cancer study", text: "Research with Emory University on HPV testing and early detection of cervical cancer among women living with HIV, built into existing HIV care. Partners include NCI/NIH, University of Wisconsin–Madison, University of Washington and Fred Hutch." },
       meta: "Program Director, HIV prevention, care & treatment · PEPFAR/CDC-funded · 24+ sites in Kenya, plus a 5-country programme",
       stats: [
@@ -29,7 +59,7 @@ window.WORK_DATA = {
     {
       id: "grows",
       tab: "Grows the organisation",
-      claim: "I write the abstracts and proposals that keep donors' trust and bring in funding.",
+      claim: "**Writing the abstracts and proposals** that keep donors' trust and bring in funding.",
       meta: "Conference abstracts · Continuation applications · Grant proposals · Donor reports",
       stats: [
         { value: 8, prefix: "USD ", suffix: "M+", label: "a year in CDC funding supported", illustrative: false },
@@ -61,10 +91,10 @@ window.WORK_DATA = {
 
   delivers: {
     cascade: [
-      { name: "Find", pct: null, display: "2,000+", unit: "new HIV cases found a year", did: "Targeted, index and recency testing, focused on new-infection hotspots that were being missed." },
-      { name: "Link", pct: 95, display: "95%+", unit: "linked to treatment", did: "A same-day linkage process, with every new diagnosis followed up within days and weekly site reviews." },
+      { name: "Find", pct: null, display: "2,000+", unit: "new HIV cases found a year", did: "Targeted, index and recency testing, focused on new-infection **hotspots** that were being missed." },
+      { name: "Link", pct: 95, display: "95%+", unit: "linked to treatment", did: "A **same-day linkage process**, with every new diagnosis followed up within days and weekly site reviews." },
       { name: "Monitor", pct: 95, display: "95%+", unit: "viral load coverage", did: "Priority-population sample collection and a fast-track results mechanism to reduce turnaround time." },
-      { name: "Suppress", pct: 97, display: "97%+", unit: "viral suppression", did: "Enhanced adherence sessions and treatment optimisation for clients with adverse drug reactions or treatment failure." }
+      { name: "Suppress", pct: 97, display: "97%+", unit: "viral suppression", did: "**Enhanced adherence sessions** and treatment optimisation for clients with adverse drug reactions or treatment failure." }
     ],
     trends: {
       suppression: { label: "Viral suppression", unit: "%", interventionAt: 3, interventionLabel: "CQI starts",
@@ -94,56 +124,11 @@ window.WORK_DATA = {
       { year: "2025", amount: 8.0, label: "CDC continuation as Program Director", outcome: "Approved" },
       { year: "2026", amount: 8.4, label: "New proposals submitted (UNFPA, rapid response)", outcome: "Under review" }
     ],
-    fundingUnit: "USD M a year",
-    docs: [
-      { type: "Proposal", who: "For a bilateral donor", title: "Keeping adolescents safe: a three-year prevention programme",
-        body: [
-          ["Problem", "One in three young people in the target counties has experienced violence, and fewer than half know where to report it."],
-          ["What we will do", "Life-skills sessions in schools and safe spaces, trained community facilitators, and referral links to health and protection services."],
-          ["Why us", "Forty years in the community, existing sites, and a track record of clean audits and on-time delivery."],
-          ["Results", "100,000 young people reached; 80% able to name a reporting pathway by year two."]
-        ] },
-      { type: "Donor report", who: "Quarterly report to CDC", title: "Quarter 3: performance against targets",
-        body: [
-          ["Headline", "Viral suppression reached 97%, above the 95% target, for the second quarter running."],
-          ["Gap", "Linkage dipped at two sites after staff turnover."],
-          ["Action", "Peer navigators reassigned; weekly linkage review added until both sites return to target."],
-          ["Next quarter", "Scale recency testing to the remaining four sites."]
-        ] },
-      { type: "Conference abstract", who: "International HIV conference", title: "Fixing recency testing in routine care: a quality-improvement approach",
-        body: [
-          ["Background", "Recency testing identifies recent infections but is often under-used in routine settings."],
-          ["Methods", "Monthly CQI cycles across 24 sites: root-cause review, staff mentoring and a simple tracking dashboard."],
-          ["Results", "Performance rose from 35% to 98% in eighteen months."],
-          ["Conclusion", "Low-cost quality improvement can bring a new test into routine use quickly."]
-        ] }
-    ]
+    fundingUnit: "USD M a year"
+
   },
 
   trains: {
-    topic: "Bringing patients back into care",
-    lesson: {
-      title: "Why patients drop out, and how to bring them back",
-      points: [
-        "Most people who miss an appointment intend to come back. Distance, cost and stigma get in the way.",
-        "Contact within 7 days of a missed visit brings back far more people than waiting a month.",
-        "Ask, don't blame: the first call is about the barrier, not the missed date."
-      ]
-    },
-    scenario: {
-      prompt: "A client on treatment missed her visit 5 days ago. She answers your call and sounds hesitant. What do you say first?",
-      options: [
-        { text: "You missed your appointment. You need to come in today.", good: false, feedback: "This leads with blame. She may stop answering." },
-        { text: "We missed you this week. Is something making it hard to come in?", good: true, feedback: "Right. It opens the door to the real barrier, which you can then solve together." },
-        { text: "I'll note it in your file and we'll see you next month.", good: false, feedback: "A month is too long. The chance of bringing her back drops each week." }
-      ]
-    },
-    quiz: [
-      { q: "When should follow-up start after a missed visit?", options: ["Within 7 days", "After 30 days", "At the next scheduled visit"], answer: 0 },
-      { q: "What is the main goal of the first call?", options: ["Record the missed visit", "Understand the barrier", "Remind them of the rules"], answer: 1 },
-      { q: "A client says transport costs are the problem. Best next step?", options: ["Tell them to try harder", "Offer a closer pick-up point or community refill", "Close the file"], answer: 1 },
-      { q: "Which result shows the training worked?", options: ["Attendance sheet signed", "More clients back in care within 30 days", "Certificates printed"], answer: 1 }
-    ],
     cohort: {
       skills: [
         { name: "Accurate HIV risk assessment", about: "Helps counsellors screen clients accurately for risk factors for acquiring HIV.", pre: 48, post: 86 },

@@ -20,21 +20,20 @@
     return n;
   };
   const fmtNum = n => Number(n).toLocaleString("en");
-  const frame = (title, ...kids) => h("div", { class: "screen" }, h("p", { class: "screen-title" }, title), ...kids);
-
-  /* Segmented switcher: items [{label, render}] */
-  function switcher(cls, items, onPick) {
-    const bar = h("div", { class: "seg " + cls, role: "tablist" });
-    const out = h("div", { class: "seg-out" });
-    const pick = i => {
-      [...bar.children].forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
-      out.replaceChildren(items[i].render());
-      onPick && onPick(items[i], i);
-    };
-    items.forEach((it, i) => bar.append(h("button", { type: "button", role: "tab", onclick: () => pick(i) }, it.label)));
-    pick(0);
-    return [bar, out];
-  }
+  const U = D.ui || {};
+  const fill = (str, vars) => String(str).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+  /* **bold** and ==red== emphasis */
+  const rich = (str) => {
+    const frag = document.createDocumentFragment();
+    String(str || "").split(/(\*\*[^*]+\*\*|==[^=]+==)/).forEach(part => {
+      if (!part) return;
+      if (part.startsWith("**")) frag.append(h("strong", { class: "em-bold" }, part.slice(2, -2)));
+      else if (part.startsWith("==")) frag.append(h("span", { class: "em-red" }, part.slice(2, -2)));
+      else frag.append(part);
+    });
+    return frag;
+  };
+  const frame = (title, ...kids) => h("div", { class: "screen" }, h("p", { class: "screen-title" }, rich(title)), ...kids);
 
   /* ---------- Stats with count-up ---------- */
   function statsBlock(stats) {
@@ -69,43 +68,43 @@
       const s = d.cascade[k];
       view.replaceChildren(
         h("div", { class: "cascade-big" }, s.pct == null ? null : ringSvg(s.pct), h("div", {}, h("strong", {}, s.display), h("span", {}, s.unit))),
-        h("p", { class: "cascade-did" }, h("b", {}, "What I did: "), s.did));
+        h("p", { class: "cascade-did" }, h("b", {}, U.cascadeDid + " "), rich(s.did)));
     };
     d.cascade.forEach((s, k) => rail.append(h("button", { class: "cascade-step", type: "button", role: "tab", onclick: () => { showStep(k); track("work_cascade", { step: s.name }); } },
       h("span", { class: "cascade-num" }, String(k + 1)), h("span", {}, s.name))));
     showStep(0);
-    wrap.append(frame("Walk the HIV cascade: tap each step", h("div", { class: "cascade" }, rail, view)));
+    wrap.append(frame(U.cascadeTitle, h("div", { class: "cascade" }, rail, view)));
 
     const keys = Object.keys(d.trends);
     const chips = h("div", { class: "trend-chips" });
     const title = h("p", { class: "trend-title" });
     const chartEl = h("div", { class: "trend-chart" });
-    const readout = h("p", { class: "trend-readout", "aria-live": "polite" }, "Tap a point to see its value.");
+    const readout = h("p", { class: "trend-readout", "aria-live": "polite" }, U.trendHint);
     const drawTrend = key => {
       const t = d.trends[key];
       [...chips.children].forEach(c => c.setAttribute("aria-pressed", String(c.dataset.key === key)));
       const first = t.points[0].v, last = t.points[t.points.length - 1].v;
       title.replaceChildren(h("strong", {}, t.label), ` ${first}${t.unit} → ${last}${t.unit}`);
-      readout.textContent = "Tap a point to see its value.";
+      readout.textContent = U.trendHint;
       C.line(chartEl, t.points, { unit: t.unit, interventionAt: t.interventionAt, interventionLabel: t.interventionLabel, label: t.label + " by quarter",
-        onPoint: (p, i) => { readout.textContent = `${p.q}: ${p.v}${t.unit}${i >= t.interventionAt ? " (after " + t.interventionLabel.toLowerCase() + ")" : " (before)"}`; } });
+        onPoint: (p, i) => { readout.textContent = `${p.q}: ${p.v}${t.unit}${i >= t.interventionAt ? ` (${U.trendAfter} ${t.interventionLabel.toLowerCase()})` : ` (${U.trendBefore})`}`; } });
     };
     keys.forEach(k => chips.append(h("button", { type: "button", "data-key": k, "aria-pressed": "false", onclick: () => { drawTrend(k); track("work_trend", { indicator: k }); } }, d.trends[k].label)));
     drawTrend(keys[0]);
-    wrap.append(frame("See indicators move after my interventions", chips, title, chartEl, readout));
+    wrap.append(frame(U.trendTitle, chips, title, chartEl, readout));
 
     const sitesEl = h("div", { class: "sites-chart" });
     const toggle = h("button", { class: "chip-btn sites-toggle", type: "button" });
     let after = false;
     const drawSites = () => {
       C.dumbbell(sitesEl, d.sites, { showAfter: after, unit: "%", label: d.sitesIndicator, min: 60, max: 100 });
-      toggle.textContent = after ? "Show before" : "Show after my changes";
+      toggle.textContent = after ? U.sitesShowBefore : U.sitesShowAfter;
     };
     toggle.addEventListener("click", () => { after = !after; drawSites(); track("work_sites_toggle", { after }); });
     drawSites();
     wrap.append(frame(d.sitesIndicator, sitesEl, toggle));
 
-    wrap.append(frame("Reporting time saved by the digital system I built", timeSaved(d.timeSaved)));
+    wrap.append(frame(U.timeTitle, timeSaved(d.timeSaved)));
     return wrap;
   }
 
@@ -126,19 +125,19 @@
       wrap.append(h("label", { class: "calc-row" }, h("span", {}, label), input, out));
       return input;
     };
-    const sites = mk("Sites visited", 1, 40, init.sites, "sites");
-    const depts = mk("Departments reporting", 1, 12, init.depts, "depts");
-    const hours = mk("Hours to write up each visit", 1, 8, init.hours, "hours");
+    const sites = mk(U.timeSites, 1, 40, init.sites, "sites");
+    const depts = mk(U.timeDepts, 1, 12, init.depts, "depts");
+    const hours = mk(U.timeHours, 1, 8, init.hours, "hours");
     const manual = h("strong", {}), bar = h("div", { class: "calc-bar manual" });
     wrap.append(h("div", { class: "calc-bars" },
-      h("div", {}, h("span", {}, "On paper"), bar, manual),
-      h("div", {}, h("span", {}, "With my system"), h("div", { class: "calc-bar auto" }), h("strong", {}, "< 1 minute"))));
+      h("div", {}, h("span", {}, U.timeManual), bar, manual),
+      h("div", {}, h("span", {}, U.timeAuto), h("div", { class: "calc-bar auto" }), h("strong", {}, U.timeAutoValue))));
     const note = h("p", { class: "calc-note" }); wrap.append(note);
     function calc() {
       const total = sites.value * depts.value * hours.value;
       manual.textContent = `${fmtNum(total)} hours`;
       bar.style.width = Math.max(8, Math.min(100, (total / 1920) * 100)) + "%";
-      note.textContent = `About ${fmtNum(Math.round(total / 8))} working days handed back to the teams for each full round of visits.`;
+      note.textContent = fill(U.timeNote, { days: fmtNum(Math.round(total / 8)) });
     }
     calc();
     return wrap;
@@ -148,125 +147,53 @@
   function grows() {
     const g = D.grows, wrap = h("div");
     const chartEl = h("div", { class: "funding-chart" });
-    const readout = h("p", { class: "funding-readout", "aria-live": "polite" }, "Tap a year to see what was written and what it won.");
+    const readout = h("p", { class: "funding-readout", "aria-live": "polite" }, U.fundingHint);
     C.bars(chartEl, g.funding, { valueKey: "amount", labelKey: "year", label: "Funding by year", format: v => v.toFixed(1),
       onBar: it => { readout.replaceChildren(h("strong", {}, `${it.year}: ${it.label}`), ` · ${it.outcome}`); track("work_funding_bar", { year: it.year }); } });
-    wrap.append(frame(`Funding behind the proposals I wrote or led (${g.fundingUnit})`, chartEl, readout));
-
-    const [bar, out] = switcher("doc-switch", g.docs.map(doc => ({
-      label: doc.type,
-      render: () => h("article", { class: "write-doc" },
-        h("p", { class: "write-who" }, `${doc.type} · ${doc.who}`),
-        h("h4", {}, doc.title),
-        ...doc.body.map(([k, v]) => h("div", { class: "doc-row" }, h("span", { class: "doc-k" }, k), h("p", {}, v))))
-    })), it => track("work_doc_view", { type: it.label }));
-    wrap.append(frame("Open a sample of my writing", bar, out));
+    wrap.append(frame(fill(U.fundingTitle, { unit: g.fundingUnit }), chartEl, readout));
     return wrap;
   }
 
   /* ================= Pillar 3: Trains for real ================= */
   function trains() {
-    const t = D.trains;
-    const steps = ["Learn", "Practise", "Test", "Evaluate"];
-    let cur = 0, visitorScore = null;
-    const rail = h("ol", { class: "train-steps", "aria-label": "Training platform steps" });
-    const stage = h("div", { class: "train-stage", "aria-live": "polite" });
-    const next = h("button", { class: "btn-gold step-next", type: "button" });
-    steps.forEach((s, i) => rail.append(h("li", {}, h("button", { type: "button", onclick: () => go(i) }, h("span", {}, String(i + 1)), s))));
-    next.addEventListener("click", () => go(cur + 1));
-
-    const views = [
-      () => h("div", { class: "lesson" },
-        h("p", { class: "lesson-topic" }, "Module: " + t.topic),
-        h("h4", {}, t.lesson.title),
-        h("ul", {}, t.lesson.points.map(p => h("li", {}, p)))),
-      () => {
-        const fb = h("p", { class: "scenario-feedback", hidden: true });
-        const opts = h("div", { class: "scenario-opts" });
-        t.scenario.options.forEach(o => opts.append(h("button", { type: "button", class: "scenario-opt", onclick: e => {
-          opts.querySelectorAll("button").forEach(b => b.classList.remove("good", "bad"));
-          e.currentTarget.classList.add(o.good ? "good" : "bad");
-          fb.hidden = false; fb.className = "scenario-feedback " + (o.good ? "good" : "bad"); fb.textContent = o.feedback;
-          track("work_train_practice", { good: o.good });
-        } }, o.text)));
-        return h("div", { class: "scenario" }, h("p", { class: "scenario-prompt" }, t.scenario.prompt), opts, fb);
-      },
-      () => {
-        const form = h("form", { class: "quiz", onsubmit: e => e.preventDefault() });
-        const check = h("button", { type: "button", class: "btn-gold quiz-check", disabled: true }, "Check answers");
-        const score = h("p", { class: "quiz-score", "aria-live": "polite" });
-        t.quiz.forEach((q, i) => form.append(h("fieldset", { class: "quiz-q" }, h("legend", {}, `${i + 1}. ${q.q}`),
-          q.options.map((o, j) => h("label", {}, h("input", { type: "radio", name: "q" + i, value: j }), h("span", {}, o))))));
-        form.addEventListener("change", () => {
-          check.disabled = t.quiz.some((_, i) => !form.querySelector(`input[name=q${i}]:checked`));
-        });
-        check.addEventListener("click", () => {
-          let right = 0;
-          t.quiz.forEach((q, i) => {
-            const fs = form.querySelectorAll("fieldset")[i];
-            const picked = +form.querySelector(`input[name=q${i}]:checked`).value;
-            fs.classList.toggle("right", picked === q.answer); fs.classList.toggle("wrong", picked !== q.answer);
-            if (picked === q.answer) right++;
-          });
-          visitorScore = Math.round((right / t.quiz.length) * 100);
-          score.textContent = `Your score: ${visitorScore}% (${right} of ${t.quiz.length}). Next, see how a supervisor tracks the whole group.`;
-          track("work_train_quiz", { score: visitorScore });
-        });
-        return h("div", {}, form, check, score);
-      },
-      () => evaluate()
-    ];
-
-    function evaluate() {
-      const c = t.cohort, wrap = h("div", { class: "evaluate" });
-      const skills = h("div", { class: "skills" }, c.skills.map(sk => h("div", { class: "skill" },
-        h("div", { class: "skill-head" }, h("strong", {}, sk.name), h("span", { class: "skill-gain" }, `${sk.pre}% → ${sk.post}%`)),
-        h("p", { class: "skill-about" }, sk.about),
-        h("div", { class: "skill-bar", role: "img", "aria-label": `${sk.name}: pre-test ${sk.pre}%, post-test ${sk.post}%` },
-          h("span", { class: "skill-post", style: `width:${reduceMotion ? sk.post : sk.pre}%`, "data-post": sk.post }),
-          h("span", { class: "skill-pre", style: `left:${sk.pre}%` })))));
-      const progEl = h("div", { class: "eval-chart" });
-      C.line(progEl, c.sessions.map(s => ({ q: s.label, v: s.avg })), { unit: "%", min: 40, max: 100, label: "Group average by session" });
-      wrap.append(
-        h("p", { class: "eval-sub" }, "Skill scores: pre-test (marker) to post-test (gold bar)"), skills,
-        h("p", { class: "eval-sub" }, "Group average across the programme, including a check 3 months later"), progEl,
-        c.sessionsNote ? h("p", { class: "sessions-note" }, c.sessionsNote) : null,
-        visitorScore != null ? h("p", { class: "your-score" }, `Your test score: ${visitorScore}%`) : null);
-      if (!reduceMotion) requestAnimationFrame(() => requestAnimationFrame(() => skills.querySelectorAll(".skill-post").forEach(b => { b.style.width = b.dataset.post + "%"; })));
-      return wrap;
-    }
-
-    function go(i) {
-      if (i < 0 || i >= steps.length) return;
-      cur = i;
-      [...rail.children].forEach((li, j) => { li.classList.toggle("on", j === i); li.classList.toggle("done", j < i); li.querySelector("button").setAttribute("aria-current", j === i ? "step" : "false"); });
-      stage.replaceChildren(views[i]());
-      next.hidden = i === steps.length - 1;
-      next.textContent = "Next: " + (steps[i + 1] || "");
-      track("work_train_step", { step: steps[i] });
-    }
-    go(0);
-    return frame("Try one of my training platforms: learn, practise, test, then see the supervisor's view",
-      rail, stage, h("div", { class: "train-nav" }, next));
+    const c = D.trains.cohort, wrap = h("div", { class: "evaluate" });
+    const skills = h("div", { class: "skills" }, c.skills.map(sk => h("div", { class: "skill" },
+      h("div", { class: "skill-head" }, h("strong", {}, rich(sk.name)), h("span", { class: "skill-gain" }, `${sk.pre}% → ${sk.post}%`)),
+      h("p", { class: "skill-about" }, rich(sk.about)),
+      h("div", { class: "skill-bar", role: "img", "aria-label": `${sk.name}: pre-test ${sk.pre}%, post-test ${sk.post}%` },
+        h("span", { class: "skill-post", style: `width:${reduceMotion ? sk.post : sk.pre}%`, "data-post": sk.post }),
+        h("span", { class: "skill-pre", style: `left:${sk.pre}%` })))));
+    const progEl = h("div", { class: "eval-chart" });
+    C.line(progEl, c.sessions.map(s => ({ q: s.label, v: s.avg })), { unit: "%", min: 40, max: 100, label: "Group average by session" });
+    wrap.append(
+      h("p", { class: "eval-sub" }, rich(U.skillsTitle)), skills,
+      h("p", { class: "eval-sub" }, rich(U.sessionsTitle)), progEl,
+      c.sessionsNote ? h("p", { class: "sessions-note" }, rich(c.sessionsNote)) : null);
+    if (!reduceMotion) requestAnimationFrame(() => requestAnimationFrame(() => skills.querySelectorAll(".skill-post").forEach(b => { b.style.width = b.dataset.post + "%"; })));
+    return frame(U.trainTitle, wrap);
   }
 
   /* ================= Tabs ================= */
   const builders = { delivers, grows, trains };
-  document.getElementById("whyLine").textContent = D.why;
+  document.getElementById("whyLine").replaceChildren(rich(D.why));
+  if (U.sectionTitle) document.getElementById("workTitle").textContent = U.sectionTitle;
+  const lbl = document.querySelector("#work .section-label"); if (lbl && U.sectionLabel) lbl.textContent = U.sectionLabel;
+  const backLink = document.querySelector("#work .work-foot a"); if (backLink && U.backToContact) backLink.textContent = U.backToContact;
+  if (U.illustrativeNote) document.getElementById("illustrativeNote").textContent = U.illustrativeNote;
   document.getElementById("illustrativeNote").hidden = !D.pillars.some(p => p.stats.some(s => s.illustrative));
 
   const panels = D.pillars.map((pl, i) => {
     tabsEl.append(h("button", { class: "work-tab", type: "button", role: "tab", id: "tab-" + pl.id, "aria-controls": "panel-" + pl.id, onclick: () => select(i, true) }, pl.tab));
     const stats = statsBlock(pl.stats);
     const panel = h("section", { class: "work-panel", role: "tabpanel", id: "panel-" + pl.id, "aria-labelledby": "tab-" + pl.id, hidden: true },
-      pl.lead ? h("p", { class: "claim-lead" }, pl.lead) : null,
-      h("h3", {}, pl.claim),
-      pl.meta ? h("p", { class: "work-meta" }, pl.meta) : null,
+      pl.lead ? h("p", { class: "claim-lead" }, rich(pl.lead)) : null,
+      h("h3", {}, rich(pl.claim)),
+      pl.meta ? h("p", { class: "work-meta" }, rich(pl.meta)) : null,
       stats,
       pl.highlight ? h("aside", { class: "highlight" },
         h("span", { class: "highlight-label" }, pl.highlight.label),
-        h("strong", {}, pl.highlight.title),
-        h("p", {}, pl.highlight.text)) : null);
+        h("strong", {}, rich(pl.highlight.title)),
+        h("p", {}, rich(pl.highlight.text))) : null);
     panel._pl = pl; panel._stats = stats;
     panelsEl.append(panel);
     return panel;
@@ -278,8 +205,8 @@
     panel.append(builders[pl.id]());
     if (pl.photos && pl.photos.length) panel.append(h("div", { class: "photo-strip" }, pl.photos.map(src => h("img", { src, alt: "", loading: "lazy" }))));
     if (pl.details && pl.details.length) {
-      const more = h("details", { class: "work-more" }, h("summary", {}, "More detail"));
-      pl.details.forEach(d => more.append(h("div", { class: "more-block" }, h("h4", {}, d.h), d.text ? h("p", {}, d.text) : null, d.list ? h("ul", {}, d.list.map(x => h("li", {}, x))) : null)));
+      const more = h("details", { class: "work-more" }, h("summary", {}, U.moreDetail));
+      pl.details.forEach(d => more.append(h("div", { class: "more-block" }, h("h4", {}, rich(d.h)), d.text ? h("p", {}, rich(d.text)) : null, d.list ? h("ul", {}, d.list.map(x => h("li", {}, rich(x)))) : null)));
       panel.append(more);
     }
     panel._built = true;

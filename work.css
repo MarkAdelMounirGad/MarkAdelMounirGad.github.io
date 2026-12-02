@@ -380,3 +380,7 @@
 .your-score { margin-top: 12px; color: var(--gold-light); font-weight: 600; font-size: 14px; }
 .train-nav { justify-content: flex-end; }
 @media (prefers-reduced-motion: reduce) { .skill-post { transition: none; } }
+
+.em-red { color: #ff6b6b; }
+.em-bold { font-weight: 800; color: inherit; }
+.work-panel > h3 .em-bold { font-weight: 700; color: var(--gold-light); }
