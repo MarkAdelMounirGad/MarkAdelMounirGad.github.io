@@ -10,7 +10,7 @@ window.WORK_DATA = {
   ui: {
     sectionLabel: "Portfolio",
     sectionTitle: "What I do",
-    illustrativeNote: "Figures shown are illustrative.",
+    illustrativeNote: "",
     moreDetail: "More detail",
     backToContact: "Back to contact details",
     cascadeTitle: "Walk the HIV cascade: tap each step",
@@ -41,13 +41,13 @@ window.WORK_DATA = {
       id: "delivers",
       tab: "KPIs",
       claim: "I identify health ==programme bottlenecks== and fix them to achieve the target KPIs.",
-      highlight: { label: "Major achievement", title: "Co-Investigator, CASCADE cervical cancer study", text: "Research with Emory University on HPV testing and early detection of cervical cancer among women living with HIV, built into existing HIV care. Partners include NCI/NIH, University of Wisconsin–Madison, University of Washington and Fred Hutch." },
+      highlight: { boxed: false, label: "Major achievement", title: "Co-Investigator, CASCADE cervical cancer study", text: "Research with Emory University on HPV testing and early detection of cervical cancer among women living with HIV, built into existing HIV care. Partners include NCI/NIH, University of Wisconsin–Madison, University of Washington and Fred Hutch." },
       meta: "Program Director, HIV prevention, care & treatment · PEPFAR/CDC-funded · 24+ sites in Kenya, plus a 5-country programme",
       stats: [
-        { value: 97, suffix: "%", label: "viral suppression", illustrative: true },
-        { value: 98, suffix: "%", label: "recency testing performance", illustrative: true },
-        { value: 2000, suffix: "+", label: "new HIV cases found a year", illustrative: true },
-        { value: 24, suffix: "+", label: "sites under one performance system", illustrative: true }
+        { value: 97, suffix: "%", label: "viral suppression", illustrative: false },
+        { value: 98, suffix: "%", label: "recency testing performance", illustrative: false },
+        { value: 2000, suffix: "+", label: "new HIV cases found a year", illustrative: false },
+        { value: 24, suffix: "+", label: "sites under one performance system", illustrative: false }
       ],
       photos: [],
       details: [

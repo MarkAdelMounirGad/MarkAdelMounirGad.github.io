@@ -180,7 +180,7 @@
   const lbl = document.querySelector("#work .section-label"); if (lbl && U.sectionLabel) lbl.textContent = U.sectionLabel;
   const backLink = document.querySelector("#work .work-foot a"); if (backLink && U.backToContact) backLink.textContent = U.backToContact;
   if (U.illustrativeNote) document.getElementById("illustrativeNote").textContent = U.illustrativeNote;
-  document.getElementById("illustrativeNote").hidden = !D.pillars.some(p => p.stats.some(s => s.illustrative));
+  document.getElementById("illustrativeNote").hidden = !U.illustrativeNote || !D.pillars.some(p => p.stats.some(s => s.illustrative));
 
   const panels = D.pillars.map((pl, i) => {
     tabsEl.append(h("button", { class: "work-tab", type: "button", role: "tab", id: "tab-" + pl.id, "aria-controls": "panel-" + pl.id, onclick: () => select(i, true) }, pl.tab));
@@ -190,7 +190,7 @@
       h("h3", {}, rich(pl.claim)),
       pl.meta ? h("p", { class: "work-meta" }, rich(pl.meta)) : null,
       stats,
-      pl.highlight ? h("aside", { class: "highlight" },
+      pl.highlight ? h("aside", { class: "highlight" + (pl.highlight.boxed === false ? " plain" : "") },
         h("span", { class: "highlight-label" }, pl.highlight.label),
         h("strong", {}, rich(pl.highlight.title)),
         h("p", {}, rich(pl.highlight.text))) : null);
