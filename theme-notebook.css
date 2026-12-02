@@ -1,0 +1,118 @@
+/* Design 3: "Field notebook" — a supervisor's site-visit notebook.
+   Graph paper, ballpoint-blue ink, sticky notes, tape and red-pen marks.
+   Active when <html data-theme="light" data-skin="notebook">. */
+
+html[data-skin="notebook"] {
+  --background: #d9dee3;
+  --panel: #fdfdfb;
+  --panel-soft: rgba(255, 255, 255, 0.7);
+  --border: #b9c6d6;
+  --gold: #2348a8;        /* ballpoint blue */
+  --gold-light: #1c3a8a;
+  --text: #1d2433;
+  --muted: #4f5a6e;
+  --paper-grid:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(60, 110, 200, 0.16) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(60, 110, 200, 0.16) 23px 24px);
+}
+
+html[data-skin="notebook"] body { font-family: "Inter", sans-serif; }
+
+/* Desk + paper */
+html[data-skin="notebook"] .page-background {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.55), transparent 45%),
+    repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.018) 0 2px, transparent 2px 7px),
+    #d9dee3;
+}
+html[data-skin="notebook"] .background-orb { display: none; }
+
+html[data-skin="notebook"] .contact-card,
+html[data-skin="notebook"] .work-panel,
+html[data-skin="notebook"] .profile-panel {
+  background:
+    linear-gradient(90deg, transparent 30px, rgba(214, 60, 70, 0.55) 30px 32px, transparent 32px),
+    var(--paper-grid),
+    #fdfdfb;
+  border: 1px solid #c3ccd8;
+  border-radius: 6px 6px 6px 6px;
+  box-shadow: 0 1px 0 #fff inset, 0 14px 30px rgba(29, 36, 51, 0.18), 0 2px 0 #c9d1dc, 0 4px 0 #bcc5d2;
+}
+/* Punched holes on the contact card */
+html[data-skin="notebook"] .contact-card { position: relative; }
+html[data-skin="notebook"] .contact-card::before {
+  content: ""; position: absolute; left: 9px; top: 40px; bottom: 40px; width: 12px;
+  background: radial-gradient(circle, #d9dee3 0 5px, rgba(0,0,0,.12) 5px 6px, transparent 6.5px) 0 0 / 12px 64px repeat-y;
+}
+
+/* Typography: handwriting for headlines, typewriter for data */
+html[data-skin="notebook"] :is(.profile-name, .work-head h2, .why-line, .work-panel > h3, .highlight strong) {
+  font-family: "Caveat", "Segoe Print", cursive; font-weight: 700; letter-spacing: 0; color: var(--gold-light);
+}
+html[data-skin="notebook"] .profile-name { font-size: clamp(46px, 12vw, 62px); line-height: 1; }
+html[data-skin="notebook"] .work-panel > h3 { font-size: clamp(34px, 8vw, 46px); line-height: 1.05; }
+html[data-skin="notebook"] .why-line { font-size: clamp(28px, 6.5vw, 36px); line-height: 1.1; }
+html[data-skin="notebook"] .work-head h2 { font-size: clamp(48px, 12vw, 64px); }
+html[data-skin="notebook"] :is(.work-meta, .screen-title, .work-tab, .section-label, .work-stats dd, .cascade-big strong,
+  .trend-title strong, .calc-bars strong, .skill-gain, .highlight-label, .eval-sub, .profile-title, .chart text) {
+  font-family: "Special Elite", "Courier New", monospace; letter-spacing: 0;
+}
+html[data-skin="notebook"] .work-meta, html[data-skin="notebook"] .highlight-label { color: #b3262f; }
+html[data-skin="notebook"] .profile-title { color: #b3262f; }
+html[data-skin="notebook"] .profile-tagline { font-family: "Caveat", cursive; font-size: 26px; color: var(--gold-light); }
+
+/* Tabs: index tabs sticking out of the notebook */
+html[data-skin="notebook"] .work-tab {
+  border-radius: 8px 8px 0 0; border: 1px solid #b9c6d6; border-bottom: 0;
+  background: #e9edf2; color: var(--text); min-height: 42px;
+}
+html[data-skin="notebook"] .work-tab:nth-child(1) { background: #ffe38a; }
+html[data-skin="notebook"] .work-tab:nth-child(2) { background: #b8e3c8; }
+html[data-skin="notebook"] .work-tab:nth-child(3) { background: #f7c1c7; }
+html[data-skin="notebook"] .work-tab[aria-selected="true"] { color: var(--text); transform: translateY(-4px); box-shadow: 0 -3px 0 #1d2433 inset; }
+html[data-skin="notebook"] .work-tabs { margin-bottom: 0; padding-bottom: 0; }
+
+/* Sticky notes for the numbers */
+html[data-skin="notebook"] .work-stats > div {
+  background: #fff3a6; border: 0; border-radius: 2px;
+  box-shadow: 0 10px 14px -8px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.2deg);
+}
+html[data-skin="notebook"] .work-stats > div:nth-child(2) { background: #c9f0d6; transform: rotate(1deg); }
+html[data-skin="notebook"] .work-stats > div:nth-child(3) { background: #ffd6dc; transform: rotate(0.8deg); }
+html[data-skin="notebook"] .work-stats > div:nth-child(4) { background: #d6e6ff; transform: rotate(-0.7deg); }
+html[data-skin="notebook"] .work-stats dd { color: #1d2433; font-weight: 400; }
+html[data-skin="notebook"] .work-stats dt { color: #3a4254; }
+
+/* Taped-in sheets for the interactive boxes */
+html[data-skin="notebook"] .screen {
+  position: relative; background: #ffffff; border: 1px solid #c9d1dc; border-radius: 3px;
+  box-shadow: 0 6px 16px rgba(29, 36, 51, 0.12);
+}
+html[data-skin="notebook"] .screen::before {
+  content: ""; position: absolute; top: -11px; left: 50%; width: 96px; height: 22px; margin-left: -48px;
+  background: rgba(236, 222, 170, 0.75); transform: rotate(-2deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+html[data-skin="notebook"] .screen-title::before { content: "\2713  "; color: #b3262f; }
+
+/* Pen marks */
+html[data-skin="notebook"] .em-red { color: #c8323c; text-decoration: underline wavy rgba(200, 50, 60, 0.6); text-underline-offset: 6px; }
+html[data-skin="notebook"] .em-bold { background: linear-gradient(transparent 52%, #ffe46b 52% 92%, transparent 92%); color: inherit; }
+html[data-skin="notebook"] .work-panel > h3 .em-bold { color: inherit; }
+
+/* Buttons look like stamps */
+html[data-skin="notebook"] .save-contact-button {
+  color: #fff; background: #2348a8; border-radius: 8px;
+  box-shadow: 3px 3px 0 #1d2433;
+}
+html[data-skin="notebook"] .action-button { background: #ffffff; border: 1.5px solid #1d2433; box-shadow: 2px 2px 0 #1d2433; }
+html[data-skin="notebook"] .photo-frame { background: #ffffff; padding: 6px; border-radius: 4px; transform: rotate(-2deg); box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+html[data-skin="notebook"] .photo-frame img, html[data-skin="notebook"] .profile-photo { border-radius: 2px; }
+html[data-skin="notebook"] .cascade-step[aria-selected="true"] { background: #fff3a6; }
+html[data-skin="notebook"] .chart .line { stroke: #2348a8; stroke-width: 2.5; }
+html[data-skin="notebook"] .chart .marker, html[data-skin="notebook"] .chart .marker-label { stroke: #c8323c; fill: #c8323c; }
+html[data-skin="notebook"] .chart .marker-label { stroke: none; }
+html[data-skin="notebook"] .skill-post { background: repeating-linear-gradient(135deg, #2348a8 0 6px, #3b62c9 6px 12px); }
+html[data-skin="notebook"] .sessions-note { background: #fff3a6; border-left-color: #c8323c; transform: rotate(-0.5deg); }
+html[data-skin="notebook"] .theme-toggle { font-family: "Special Elite", monospace; background: #fff; }

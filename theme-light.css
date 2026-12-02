@@ -97,3 +97,28 @@ html[data-theme="light"] .work-panel > h3 .em-bold { color: var(--gold); }
 /* Leave room for the design switch above the card */
 .page-container { margin-top: 48px; }
 .theme-toggle { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14); }
+
+/* ---------- Design menu ---------- */
+.design-menu { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 40; }
+.design-menu .theme-toggle { position: static; }
+.design-list {
+  position: absolute; right: 0; top: calc(100% + 8px); width: 236px; padding: 6px;
+  display: grid; gap: 4px;
+  background: #ffffff; color: #10242e; border: 1px solid #d3dee0; border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+.design-list[hidden] { display: none; }
+.design-option {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 10px;
+  border: 0; border-radius: 12px; background: transparent; color: inherit; text-align: left; cursor: pointer;
+  font: 500 13px "Inter", sans-serif;
+}
+.design-option:hover, .design-option:focus-visible { background: #f0f5f5; outline: none; }
+.design-option[aria-pressed="true"] { background: #e3f1ef; }
+.design-option strong { display: block; font-weight: 700; }
+.design-option small { display: block; color: #5b6b75; font-size: 11px; }
+.swatch { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); }
+.swatch-classic { background: linear-gradient(135deg, #0b0d12 50%, #d7b45a 50%); }
+.swatch-light { background: linear-gradient(135deg, #eef2f3 50%, #0f766e 50%); }
+.swatch-notebook { background: repeating-linear-gradient(0deg, #fdfdfb 0 5px, #b9cbe6 5px 6px), #fdfdfb; box-shadow: inset 6px 0 0 #fff3a6; }
+.swatch-kitenge { background: radial-gradient(circle, #c2185b 0 3px, #f6c445 3px 7px, #e8590c 7px 11px, #1d2f5c 11px); }

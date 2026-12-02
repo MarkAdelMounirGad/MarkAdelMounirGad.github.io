@@ -1,0 +1,96 @@
+/* Design 4: "Kitenge" — bold East African fabric.
+   Patterned borders and background, saturated colour blocks, poster headlines.
+   Active when <html data-theme="light" data-skin="kitenge">. */
+
+html[data-skin="kitenge"] {
+  --k-indigo: #1d2f5c;
+  --k-orange: #e8590c;
+  --k-yellow: #f6c445;
+  --k-magenta: #c2185b;
+  --k-green: #1f8a70;
+  --background: #1d2f5c;
+  --panel: #ffffff;
+  --panel-soft: #fff6e9;
+  --border: #f0d9bf;
+  --gold: #e8590c;
+  --gold-light: #a33a00;
+  --text: #1a1a2e;
+  --muted: #5a5268;
+  --k-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' fill='%231d2f5c'/%3E%3Ccircle cx='28' cy='28' r='17' fill='%23e8590c'/%3E%3Ccircle cx='28' cy='28' r='11' fill='%23f6c445'/%3E%3Ccircle cx='28' cy='28' r='5' fill='%23c2185b'/%3E%3Cpath d='M0 0h10L0 10zM56 0H46l10 10zM0 56h10L0 46zM56 56H46l10-10z' fill='%231f8a70'/%3E%3Cpath d='M28 0l4 5h-8zM28 56l4-5h-8zM0 28l5 4v-8zM56 28l-5 4v-8z' fill='%23f6c445'/%3E%3C/svg%3E");
+}
+
+/* Fabric background, toned down so content stays readable */
+html[data-skin="kitenge"] .page-background {
+  background:
+    linear-gradient(180deg, rgba(29, 47, 92, 0.84), rgba(29, 47, 92, 0.92)),
+    var(--k-pattern) 0 0 / 56px 56px;
+}
+html[data-skin="kitenge"] .background-orb { display: none; }
+
+/* Panels: white cloth with a patterned band on top */
+html[data-skin="kitenge"] .contact-card,
+html[data-skin="kitenge"] .work-panel,
+html[data-skin="kitenge"] .profile-panel {
+  border: 0; border-top: 14px solid transparent; border-radius: 14px;
+  background: linear-gradient(#ffffff, #ffffff) padding-box, var(--k-pattern) 0 0 / 28px 28px border-box;
+  box-shadow: 0 0 0 4px var(--k-yellow), 0 22px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Poster headlines */
+html[data-skin="kitenge"] :is(.profile-name, .work-head h2, .why-line, .work-panel > h3, .work-stats dd, .cascade-big strong,
+  .trend-title strong, .calc-bars strong, .highlight strong) {
+  font-family: "Unbounded", "Arial Black", sans-serif; letter-spacing: -0.02em;
+}
+html[data-skin="kitenge"] .profile-name { font-weight: 800; font-size: clamp(34px, 9vw, 48px); color: var(--k-indigo); }
+html[data-skin="kitenge"] .work-panel > h3 { font-weight: 700; font-size: clamp(22px, 5.4vw, 30px); line-height: 1.2; color: var(--k-indigo); }
+html[data-skin="kitenge"] .profile-title { color: var(--k-orange); }
+html[data-skin="kitenge"] .profile-tagline { color: var(--k-magenta); }
+
+/* Header sits on the fabric, so it is light */
+html[data-skin="kitenge"] .work-head h2 { color: #ffffff; font-weight: 800; }
+html[data-skin="kitenge"] .work-head .why-line { color: var(--k-yellow); font-weight: 600; font-size: clamp(17px, 4.2vw, 22px); line-height: 1.4; }
+html[data-skin="kitenge"] .work-head .section-label { color: #ffd9a8; }
+html[data-skin="kitenge"] .work-foot p, html[data-skin="kitenge"] .work-foot a { color: #ffffff; }
+
+/* Tabs as colour blocks */
+html[data-skin="kitenge"] .work-tab { border: 0; color: #ffffff; background: rgba(255, 255, 255, 0.14); font-weight: 700; }
+html[data-skin="kitenge"] .work-tab[aria-selected="true"]:nth-child(1) { background: var(--k-orange); }
+html[data-skin="kitenge"] .work-tab[aria-selected="true"]:nth-child(2) { background: var(--k-magenta); }
+html[data-skin="kitenge"] .work-tab[aria-selected="true"]:nth-child(3) { background: var(--k-green); }
+html[data-skin="kitenge"] .work-tab[aria-selected="true"] { color: #ffffff; box-shadow: 0 0 0 3px var(--k-yellow); }
+
+/* Numbers as solid colour blocks */
+html[data-skin="kitenge"] .work-stats > div { border: 0; border-radius: 12px; color: #ffffff; }
+html[data-skin="kitenge"] .work-stats > div:nth-child(1) { background: var(--k-orange); }
+html[data-skin="kitenge"] .work-stats > div:nth-child(2) { background: var(--k-magenta); }
+html[data-skin="kitenge"] .work-stats > div:nth-child(3) { background: var(--k-green); }
+html[data-skin="kitenge"] .work-stats > div:nth-child(4) { background: var(--k-indigo); }
+html[data-skin="kitenge"] .work-stats dd { color: #ffffff; font-weight: 800; }
+html[data-skin="kitenge"] .work-stats dt { color: rgba(255, 255, 255, 0.9); }
+
+/* Interactive boxes */
+html[data-skin="kitenge"] .screen { background: #fff9f1; border: 2px solid #f0d9bf; }
+html[data-skin="kitenge"] .screen-title { color: var(--k-magenta); }
+html[data-skin="kitenge"] .screen-title::before { content: "\25C6  "; color: var(--k-orange); }
+html[data-skin="kitenge"] .cascade-step[aria-selected="true"] { border-color: var(--k-orange); background: #ffe8d6; }
+html[data-skin="kitenge"] .cascade-num { border-color: var(--k-orange); }
+
+/* Buttons */
+html[data-skin="kitenge"] .save-contact-button { color: #ffffff; background: linear-gradient(135deg, var(--k-orange), var(--k-magenta)); box-shadow: 0 12px 26px rgba(194, 24, 91, 0.3); }
+html[data-skin="kitenge"] .action-button { border: 2px solid #f0d9bf; background: #fff9f1; }
+html[data-skin="kitenge"] .photo-frame { background: conic-gradient(var(--k-orange), var(--k-yellow), var(--k-green), var(--k-magenta), var(--k-orange)); }
+
+/* Charts and bars in fabric colours */
+html[data-skin="kitenge"] .chart .line { stroke: var(--k-magenta); }
+html[data-skin="kitenge"] .chart .area { fill: rgba(232, 89, 12, 0.12); }
+html[data-skin="kitenge"] .chart .bar { fill: var(--k-orange); }
+html[data-skin="kitenge"] .chart .pt.on .bar { fill: var(--k-magenta); }
+html[data-skin="kitenge"] .chart .marker { stroke: var(--k-green); }
+html[data-skin="kitenge"] .chart .marker-label { fill: var(--k-green); }
+html[data-skin="kitenge"] .skill-post { background: linear-gradient(90deg, var(--k-yellow), var(--k-orange), var(--k-magenta)); }
+html[data-skin="kitenge"] .sessions-note { border-left: 6px solid var(--k-green); background: #e9f6f1; }
+
+/* Emphasis */
+html[data-skin="kitenge"] .em-red { color: var(--k-magenta); }
+html[data-skin="kitenge"] .work-panel > h3 .em-bold { color: var(--k-orange); }
+html[data-skin="kitenge"] .theme-toggle { border: 2px solid var(--k-yellow); }
