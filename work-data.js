@@ -86,6 +86,15 @@ window.WORK_DATA = {
       ],
       photos: [],
       details: []
+    },
+    {
+      id: "journey",
+      tab: "My journey",
+      claim: "From pharmacist in Cairo to programme leader across Africa",
+      meta: "",
+      stats: [],
+      photos: [],
+      details: []
     }
   ],
 

@@ -168,7 +168,27 @@
   }
 
   /* ================= Tabs ================= */
-  const builders = { delivers, grows, trains };
+  /* "My journey" tab and case studies: the text is written in work.html (so it reads without
+     JavaScript); here it is moved into the tabs. Case studies go into the tab they prove. */
+  const take = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    el.classList.remove("work-panel");
+    el.classList.add("screen", "inpanel");
+    return el;
+  };
+  function journey() {
+    const wrap = h("div", { class: "journey" });
+    const about = document.getElementById("about");
+    if (about) {
+      about.querySelectorAll(":scope > p").forEach(p => wrap.append(p));
+      about.remove();
+    }
+    ["career", "how-i-lead"].forEach(id => { const el = take(id); if (el) wrap.append(el); });
+    return wrap;
+  }
+  const CASES = { grows: "case-renewal", trains: "case-gbv" };
+  const builders = { delivers, grows, trains, journey };
   document.getElementById("whyLine").replaceChildren(rich(D.why));
   if (U.sectionTitle) document.getElementById("workTitle").textContent = U.sectionTitle;
   const lbl = document.querySelector("#work .section-label"); if (lbl && U.sectionLabel) lbl.textContent = U.sectionLabel;
@@ -178,7 +198,7 @@
 
   const panels = D.pillars.map((pl, i) => {
     tabsEl.append(h("button", { class: "work-tab", type: "button", role: "tab", id: "tab-" + pl.id, "aria-controls": "panel-" + pl.id, onclick: () => select(i, true) }, pl.tab));
-    const stats = statsBlock(pl.stats);
+    const stats = pl.stats && pl.stats.length ? statsBlock(pl.stats) : h("div", { hidden: true });
     const panel = h("section", { class: "work-panel", role: "tabpanel", id: "panel-" + pl.id, "aria-labelledby": "tab-" + pl.id, hidden: true },
       pl.lead ? h("p", { class: "claim-lead" }, rich(pl.lead)) : null,
       h("h3", {}, rich(pl.claim)),
@@ -198,6 +218,7 @@
     if (panel._built) return;
     const pl = panel._pl;
     panel.append(builders[pl.id]());
+    if (CASES[pl.id]) { const c = take(CASES[pl.id]); if (c) panel.append(c); }
     if (pl.photos && pl.photos.length) panel.append(h("div", { class: "photo-strip" }, pl.photos.map(src => h("img", { src, alt: "", loading: "lazy" }))));
     if (pl.details && pl.details.length) {
       const more = h("details", { class: "work-more" }, h("summary", {}, U.moreDetail));
@@ -223,6 +244,8 @@
     if (to != null) { select(to, true); tabsEl.children[to].focus(); }
   });
 
+  const extra = document.querySelector(".extra");
+  if (extra) extra.hidden = true;  /* its content is placed into the tabs as they open */
   const fromHash = D.pillars.findIndex(p => "#" + p.id === location.hash);
   select(fromHash >= 0 ? fromHash : 0, false);
   if (fromHash >= 0) document.getElementById("work").scrollIntoView();

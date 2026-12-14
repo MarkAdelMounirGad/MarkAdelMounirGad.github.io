@@ -49,8 +49,28 @@ html[data-skin="kitenge"] .xs-lead li { background: #fff9f1; border-left-color: 
 /* Keep cards inside narrow screens, whatever the headline font */
 .extra { grid-template-columns: minmax(0, 1fr); }
 .extra-panel { min-width: 0; }
-.extra-panel > h3 { overflow-wrap: break-word; hyphens: auto; }
+.extra-panel > h3, .inpanel > h3 { overflow-wrap: break-word; hyphens: manual; }
 html[data-skin="kitenge"] .extra-panel > h3 { font-size: clamp(19px, 5vw, 28px); }
 .xs-stats > div { min-width: 0; }
 .xs-stats dd { font-size: clamp(20px, 5.6vw, 30px) !important; overflow-wrap: anywhere; }
 html[data-skin="kitenge"] .xs-stats dd { font-size: clamp(16px, 4.6vw, 26px) !important; }
+
+/* Sections placed inside the tabs */
+.inpanel { margin-top: 18px; }
+.inpanel > .section-label { display: inline-block; margin-bottom: 6px; }
+.inpanel > h3 { margin: 0 0 14px; font-family: "Cormorant Garamond", serif; font-size: clamp(24px, 5.6vw, 30px); line-height: 1.15; color: var(--text); }
+.journey > p { margin-top: 14px; font-size: 15.5px; line-height: 1.75; color: var(--text); max-width: 68ch; }
+.journey > p.xs-langs { margin-top: 10px; }
+html[data-theme="light"] .inpanel > h3 { font-family: "Inter", sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(20px, 5vw, 26px); }
+html[data-skin="notebook"] .inpanel > h3 { font-family: "Caveat", cursive; font-weight: 700; color: var(--gold-light); font-size: clamp(30px, 7vw, 38px); letter-spacing: 0; }
+html[data-skin="kitenge"] .inpanel > h3 { font-family: "Unbounded", sans-serif; color: var(--k-indigo); font-size: clamp(17px, 4.6vw, 24px); }
+.extra[hidden] { display: none; }
+
+/* Four tabs: wrap onto two rows on phones so every tab stays visible */
+@media (max-width: 759px) {
+  .work-tabs { flex-wrap: wrap; overflow: visible; }
+  .work-tabs .work-tab { flex: 1 1 calc(50% - 8px); padding: 0 10px; }
+  html[data-skin="notebook"] .work-tabs .work-tab { border-bottom: 1px solid #b9c6d6; border-radius: 8px; }
+  html[data-skin="notebook"] .work-tabs { margin-bottom: 12px; }
+}
+html[data-skin="kitenge"] .work-tab[aria-selected="true"]:nth-child(4) { background: var(--k-yellow); color: var(--k-indigo); }
