@@ -42,18 +42,18 @@ window.WORK_DATA = {
       tab: "KPIs",
       claim: "I identify health ==programme bottlenecks== and fix them to achieve the target KPIs.",
       highlight: { boxed: false, label: "Major achievement", title: "Co-Investigator, CASCADE cervical cancer study", text: "Research with Emory University on HPV testing and early detection of cervical cancer among women living with HIV, built into existing HIV care. Partners include NCI/NIH, University of Wisconsin–Madison, University of Washington and Fred Hutch." },
-      meta: "Program Director, HIV prevention, care & treatment · PEPFAR/CDC-funded · 24+ sites in Kenya, plus a 5-country programme",
+      meta: "Program Director, HIV prevention, care & treatment · CDC/PEPFAR-funded · 26 sites in Nairobi and Vihiga, Kenya",
       stats: [
         { value: 97, suffix: "%", label: "viral suppression", illustrative: false },
         { value: 98, suffix: "%", label: "recency testing performance", illustrative: false },
         { value: 2000, suffix: "+", label: "new HIV cases found a year", illustrative: false },
-        { value: 24, suffix: "+", label: "sites under one performance system", illustrative: false }
+        { value: 26, suffix: "", label: "sites under one performance system", illustrative: false }
       ],
       photos: [],
       details: [
         { h: "What the programme covers", list: ["HIV testing, index testing and recency testing", "Linkage to treatment (ART), continuity of care, viral load monitoring", "PMTCT, TB/HIV, PrEP, advanced HIV disease, cervical cancer screening"] },
         { h: "How I lead it", list: ["Weekly technical-assistance mechanisms", "Continuous Quality Improvement on underperforming processes", "Cross-team corrective action: clinical, lab, pharmacy, M&E and community"] },
-        { h: "Five countries, one programme", text: "Treatment Literacy Project across Kenya, Zambia, Nigeria, Tanzania and DR Congo: 8 sites, 40+ facilitators, 20,000+ community members a year, run on one playbook adapted to each country." }
+        { h: "Five countries, one programme", text: "Treatment Literacy Project across Kenya, Zambia, Nigeria, Tanzania and DR Congo: 8 sites, 40+ facilitators, 20,000 community members a year, run on one playbook adapted to each country." }
       ]
     },
     {
@@ -62,8 +62,8 @@ window.WORK_DATA = {
       claim: "**Writing the abstracts and proposals** that keep donors' trust and bring in funding.",
       meta: "Conference abstracts · Continuation applications · Grant proposals · Donor reports",
       stats: [
-        { value: 8, prefix: "USD ", suffix: "M+", label: "a year in CDC funding supported", illustrative: false },
-        { value: 900, prefix: "EUR ", suffix: "K+", label: "multi-country renewal, sole author", illustrative: false },
+        { value: 8, prefix: "USD ", suffix: "M+", label: "annual CDC award: I led the continuation applications and budgets", illustrative: false },
+        { value: 855, prefix: "EUR ", suffix: "K", label: "5-country renewal for a 3-year cycle, sole author", illustrative: false },
         { value: 6, suffix: "", label: "proposals led or co-written", illustrative: false },
         { value: 0, suffix: "", label: "compliance findings in three audits", illustrative: false }
       ],
@@ -120,7 +120,7 @@ window.WORK_DATA = {
       { year: "2021", amount: 1.1, label: "DREAMS budget managed", outcome: "100% utilised, no audit findings" },
       { year: "2022", amount: 1.1, label: "Multi-country proposal", outcome: "Funded, 5 countries" },
       { year: "2023", amount: 3.4, label: "CDC continuation application", outcome: "Approved" },
-      { year: "2024", amount: 5.2, label: "CDC continuation + EUR 900K renewal", outcome: "Both approved" },
+      { year: "2024", amount: 5.2, label: "CDC continuation + EUR 855K renewal", outcome: "Both approved" },
       { year: "2025", amount: 8.0, label: "CDC continuation as Program Director", outcome: "Approved" },
       { year: "2026", amount: 8.4, label: "New proposals submitted (UNFPA, rapid response)", outcome: "Under review" }
     ],

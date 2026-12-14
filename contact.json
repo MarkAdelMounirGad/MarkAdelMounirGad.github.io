@@ -1,7 +1,7 @@
 {
   "layout": "card",
   "profile": {
-    "name": "Mark A. Mounir",
+    "name": "Mark Adel Mounir",
     "title": "Program Director",
     "organization": "Coptic Hope Center",
     "location": "Nairobi, Kenya",
@@ -11,7 +11,7 @@
   "contact": {
     "phone": "254768027841",
     "whatsapp": "254768027841",
-    "email": "mmounir@coptichospitals.org",
+    "email": "mark.a.mounir@gmail.com",
     "linkedin": "https://www.linkedin.com/in/mark-adel-mounir-03152411b/",
     "website": "",
     "vcard": "Mark_Adel.vcf"
@@ -38,6 +38,6 @@
       "Strategic Partnerships",
       "Operations"
     ],
-    "cv": "assets/files/Mark_Adel_CV.pdf"
+    "cv": "assets/files/Mark_Adel_Mounir_CV.pdf"
   }
 }

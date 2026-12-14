@@ -1,0 +1,56 @@
+/* About me, case studies, How I lead and Career.
+   Built on the same cards as the "What I do" tabs, so every design (Classic, Light,
+   Field notebook, Kitenge) styles them automatically through its own variables. */
+
+.extra { margin-top: 22px; display: grid; gap: 18px; }
+.extra-panel { display: block; }
+.extra-panel > .section-label { display: inline-block; margin-bottom: 8px; }
+.extra-panel > h3 { margin-bottom: 14px; }
+.extra-panel > p { margin-top: 10px; font-size: 15px; line-height: 1.75; color: var(--text); max-width: 68ch; }
+.xs-langs { color: var(--muted) !important; font-size: 14px !important; }
+.xs-langs strong, .xs-edu strong { color: var(--text); }
+
+/* Case studies: challenge / what I did / result */
+.xs-case { display: grid; gap: 14px; }
+.xs-case h4 { margin: 0; font: 700 13px "Inter", sans-serif; color: var(--gold-light); }
+.xs-case h4::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--gold); }
+.xs-case p { margin-top: 4px; font-size: 14.5px; line-height: 1.7; color: var(--text); }
+.xs-stats { grid-template-columns: repeat(3, 1fr) !important; }
+@media (min-width: 760px) { .xs-case { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+
+/* How I lead */
+.xs-lead { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.xs-lead li { padding: 14px 16px; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 14px; background: var(--panel-soft); font-size: 14.5px; line-height: 1.65; color: var(--text); }
+.xs-lead strong { color: var(--gold-light); }
+@media (min-width: 760px) { .xs-lead { grid-template-columns: 1fr 1fr; } }
+
+/* Career timeline */
+.xs-timeline { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; }
+.xs-timeline::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+.xs-timeline li { position: relative; padding-bottom: 20px; }
+.xs-timeline li::before { content: ""; position: absolute; left: -22px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--panel); border: 2px solid var(--gold); }
+.xs-timeline li:first-child::before { background: var(--gold); }
+.xs-date { font-size: 12px; font-weight: 700; color: var(--gold); }
+.xs-timeline h4 { margin: 3px 0 0; font: 700 16px/1.35 "Inter", sans-serif; color: var(--text); }
+.xs-org { margin-top: 2px; font-size: 13px; color: var(--muted); }
+.xs-timeline li > p:not(.xs-date):not(.xs-org) { margin-top: 6px; font-size: 14.5px; line-height: 1.65; color: var(--text); max-width: 68ch; }
+.xs-edu { font-size: 14px !important; color: var(--muted) !important; }
+
+/* Numbers: final values are in place; this entrance is decoration only */
+.stats-in > div { animation: xsStatIn .5s ease-out both; }
+.stats-in > div:nth-child(2) { animation-delay: .06s; } .stats-in > div:nth-child(3) { animation-delay: .12s; } .stats-in > div:nth-child(4) { animation-delay: .18s; }
+@keyframes xsStatIn { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .stats-in > div { animation: none; } }
+
+/* Kitenge: case-study numbers keep the fabric colour blocks; text inside cards stays dark */
+html[data-skin="kitenge"] .xs-case h4 { color: var(--k-magenta); }
+html[data-skin="kitenge"] .xs-lead li { background: #fff9f1; border-left-color: var(--k-orange); }
+
+/* Keep cards inside narrow screens, whatever the headline font */
+.extra { grid-template-columns: minmax(0, 1fr); }
+.extra-panel { min-width: 0; }
+.extra-panel > h3 { overflow-wrap: break-word; hyphens: auto; }
+html[data-skin="kitenge"] .extra-panel > h3 { font-size: clamp(19px, 5vw, 28px); }
+.xs-stats > div { min-width: 0; }
+.xs-stats dd { font-size: clamp(20px, 5.6vw, 30px) !important; overflow-wrap: anywhere; }
+html[data-skin="kitenge"] .xs-stats dd { font-size: clamp(16px, 4.6vw, 26px) !important; }

@@ -2,11 +2,11 @@
 window.CARD = {
   front: `
   <div class="card front">
-    <h1 class="name">Mark A. Mounir</h1>
+    <h1 class="name">Mark Adel Mounir</h1>
     <p class="title">Program Director</p>
     <p class="org">Coptic Hope Center</p>
     <div class="rule"></div>
-    <p class="lines"><b>E</b>&nbsp; mmounir@coptichospitals.org<br><b>in</b>&nbsp; linkedin.com/in/mark-adel-mounir-03152411b<br><b>W</b>&nbsp; markadelmounirgad.github.io</p>
+    <p class="lines"><b>E</b>&nbsp; mark.a.mounir@gmail.com<br><b>in</b>&nbsp; linkedin.com/in/mark-adel-mounir-03152411b<br><b>W</b>&nbsp; markadelmounirgad.github.io</p>
     <p class="tag">Improving Healthcare Through Leadership</p>
   </div>`,
   back: `

@@ -45,16 +45,10 @@
     });
     return dl;
   }
+  /* Numbers are written in final form; the entrance is decoration only. */
   function countUp(dl) {
     if (reduceMotion) return;
-    const nums = [...dl.querySelectorAll("dd")];
-    const t0 = performance.now(), dur = 1100;
-    const tick = now => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      nums.forEach(n => { n.textContent = n.dataset.prefix + fmtNum(Math.round(n.dataset.value * e)) + n.dataset.suffix; });
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+    dl.classList.remove("stats-in"); void dl.offsetWidth; dl.classList.add("stats-in");
   }
 
   /* ================= Pillar 1: Delivers ================= */
